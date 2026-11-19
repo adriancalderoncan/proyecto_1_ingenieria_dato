@@ -1,0 +1,644 @@
+<html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura Big Data - Guillermo Gallego</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #121824;
+            --bg-card: #ffffff;
+            --accent-blue: #0284c7;
+            --accent-purple: #4f46e5;
+            --accent-green: #16a34a;
+            --accent-orange: #ea580c;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --code-bg: #090d16;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .slide-container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .slide {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Estilo de la portada exacta inspirada en la imagen de Comillas */
+        .slide.portada {
+            background: #ffffff;
+            color: #1e293b;
+            border: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            min-height: 520px;
+        }
+
+        .portada-left {
+            background: #ffffff;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .portada-right {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portada-yellow {
+            background: #f59e0b;
+            flex: 1;
+            padding: 4rem 3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .portada-yellow h1 {
+            color: #0f172a;
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: none;
+            -webkit-text-fill-color: initial;
+        }
+
+        .portada-dark {
+            background: #334155;
+            padding: 2.5rem 3rem;
+            color: #ffffff;
+            position: relative;
+        }
+
+        .portada-dark h3 {
+            color: #ffffff;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .portada-dark p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            margin-bottom: 0;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(2, 132, 199, 0.1);
+            color: var(--accent-blue);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            color: var(--accent-purple);
+            margin-bottom: 0.8rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.2rem;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.8rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        ul, ol {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+            position: relative;
+            padding-left: 1.4rem;
+            line-height: 1.5;
+        }
+
+        li::before {
+            content: "•";
+            color: var(--accent-blue);
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0.3rem;
+            top: -0.1rem;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            line-height: 1.45;
+        }
+
+        code .keyword { color: #f472b6; }
+        code .string { color: #a3e635; }
+        code .comment { color: #64748b; font-style: italic; }
+        code .function { color: #38bdf8; }
+        code .number { color: #fb923c; }
+
+        .diagram-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .diagram-master {
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+            text-align: center;
+        }
+
+        .diagram-arrow {
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+        }
+
+        .diagram-children {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .diagram-child {
+            background: #ffffff;
+            border: 1px solid var(--accent-blue);
+            color: var(--text-main);
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .diagram-log {
+            background: rgba(234, 88, 12, 0.1);
+            border: 1px dashed var(--accent-orange);
+            color: var(--accent-orange);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--accent-purple);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .slide.portada {
+                grid-template-columns: 1fr;
+            }
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 1rem;
+            }
+            .slide {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide-container">
+
+    <!-- Diapositiva 1: Portada Estilo Comillas Exacto -->
+    <div class="slide portada">
+        <span class="slide-number" style="color: #0f172a; background: rgba(0,0,0,0.05);">01 / 11</span>
+        
+        <!-- Columna Izquierda: Logo y footer comillas.edu -->
+        <div class="portada-left">
+            <div>
+                <img src="comillas.jpeg" alt="Universidad Pontificia Comillas" style="width: 100%; max-width: 240px; display: block; margin-bottom: 1.5rem;">
+            </div>
+            <div>
+                <span style="font-weight: 700; color: #0f172a; font-size: 1.1rem; letter-spacing: -0.5px;">comillas.edu</span>
+                <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">Autor: Guillermo Gallego</div>
+            </div>
+        </div>
+
+        <!-- Columna Derecha: Bloque Amarillo y Bloque Gris con Título y Grado -->
+        <div class="portada-right">
+            <div class="portada-yellow">
+                <h1>Ingeniería del Dato</h1>
+            </div>
+            <div class="portada-dark">
+                <h3>MUIAAP</h3>
+                <p>Orquestación de Ficheros y Automatización de Procesos</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diapositiva 2 -->
+    <div class="slide">
+        <span class="slide-number">02 / 11</span>
+        <h2><i class="fa-solid fa-circle-info"></i> ¿Qué es la Orquestación y en qué ayuda?</h2>
+        <p>La <strong>orquestación de procesos</strong> es la coordinación automatizada de la ejecución de flujos de trabajo (workflows), scripts y tareas interdependientes a lo largo del tiempo o mediante eventos.</p>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-triangle-exclamation"></i> El Problema (Sin Orquestar)</div>
+                <ul>
+                    <li>Ejecución manual propensa a errores humanos.</li>
+                    <li>Falta de visibilidad sobre el estado de las tareas.</li>
+                    <li>Fallos en cascada por falta de gestión de dependencias.</li>
+                    <li>Pérdida de trazabilidad y ausencia de logs centralizados.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-circle-check"></i> La Solución (Con Orquestación)</div>
+                <ul>
+                    <li><strong>Planificación temporal:</strong> Ejecuciones periódicas (frecuencias cron o cronogramas).</li>
+                    <li><strong>Control de dependencias:</strong> El paso B no arranca hasta que A termina con éxito.</li>
+                    <li><strong>Gestión de fallos:</strong> Reintentos automáticos, alertas y soporte SLA.</li>
+                    <li><strong>Auditoría:</strong> Logs detallados e historial completo de cada ejecución.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+<!-- Diapositiva 3 -->
+    <div class="slide">
+        <span class="slide-number">03 / 11</span>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+            <h2><i class="fa-solid fa-wind"></i> Apache Airflow</h2>
+            <!-- Quitamos el fondo blanco y el borde de la caja contenedor del logo -->
+            <div style="padding: 2px 0;">
+                <img src="Airflow.jpeg" alt="Apache Airflow Logo" style="height: 38px; display: block;">
+            </div>
+        </div>
+        
+        <!-- Párrafo descriptivo incluyendo el enlace interactivo oficial -->
+        <p>Apache Airflow se ha consolidado como el estándar <i>Open Source</i> para orquestar flujos de trabajo de datos mediante código Python (<em>Workflows-as-Code</em>). Puedes consultar más detalles en la <a href="https://airflow.apache.org/docs/apache-airflow/stable/index.html" target="_blank">documentación oficial de Apache Airflow</a>.</p>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-diagram-project"></i> Concepto DAG</div>
+                <p>Airflow organiza las tareas mediante un <strong>DAG</strong> (<i>Directed Acyclic Graph</i>). Es un grafo dirigido no cíclico que define la secuencia exacta y las dependencias entre cada tarea del pipeline.</p>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-star"></i> Características Principales</div>
+                <ul>
+                    <li><strong>Python Nativo:</strong> Flujos dinámicos definidos 100% en Python.</li>
+                    <li><strong>UI Intuitiva:</strong> Interfaz gráfica completa para monitorizar y reintentar.</li>
+                    <li><strong>Extensible:</strong> Operadores listos para AWS, GCP, Azure, Docker, etc.</li>
+                    <li><strong>Escalable:</strong> Soporta ejecución distribuida usando Celery o Kubernetes.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diapositiva 4 -->
+    <div class="slide">
+        <span class="slide-number">04 / 11</span>
+        <h2><i class="fa-solid fa-code"></i> Ejemplo de un DAG en Apache Airflow</h2>
+        <p>Definición del flujo de trabajo con operadores Python y declaración de dependencias secuenciales:</p>
+        
+        <pre><code><span class="keyword">from</span> datetime <span class="keyword">import</span> datetime, timedelta
+<span class="keyword">from</span> airflow <span class="keyword">import</span> DAG
+<span class="keyword">from</span> airflow.operators.bash <span class="keyword">import</span> BashOperator
+
+default_args = {
+    <span class="string">'owner'</span>: <span class="string">'data_team'</span>,
+    <span class="string">'retries'</span>: <span class="number">2</span>,
+    <span class="string">'retry_delay'</span>: timedelta(minutes=<span class="number">5</span>),
+}
+
+<span class="keyword">with</span> DAG(
+    dag_id=<span class="string">'orquestacion_ficheros_diaria'</span>,
+    default_args=default_args,
+    schedule_interval=<span class="string">'0 6 * * *'</span>,  <span class="comment"># Todos los días a las 06:00 AM</span>
+    start_date=datetime(<span class="number">2026</span>, <span class="number">1</span>, <span class="number">1</span>),
+    catchup=<span class="keyword">False</span>
+) <span class="keyword">as</span> dag:
+
+    t1 = BashOperator(task_id=<span class="string">'extraer_ficheros'</span>, bash_command=<span class="string">'python3 /app/HU1_HU3.py'</span>)
+    t2 = BashOperator(task_id=<span class="string">'procesar_datos'</span>, bash_command=<span class="string">'python3 /app/HU4.py'</span>)
+    t3 = BashOperator(task_id=<span class="string">'generar_reportes'</span>, bash_command=<span class="string">'python3 /app/HU5.py'</span>)
+
+    <span class="comment"># Definición de dependencias en Airflow</span>
+    t1 &gt;&gt; t2 &gt;&gt; t3</code></pre>
+    </div>
+
+    <!-- Diapositiva 5 -->
+    <div class="slide">
+        <span class="slide-number">05 / 11</span>
+		  <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+            <h2><i class="fa-solid fa-wind"></i> Control-M (BMC Software)</h2>
+            <!-- Quitamos el fondo blanco y el borde de la caja contenedor del logo -->
+            <div style="padding: 2px 0;">
+                <img src="ControlM.jpg" alt="Control-M Logo" style="height: 38px; display: block;">
+            </div>
+        </div>
+        <p><strong>Control-M</strong> de BMC Software es la plataforma líder en el ámbito empresarial e industrial para la automatización y orquestación de flujos de trabajo de producción complejos.</p>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-shield-halved"></i> Capacidades Enterprise</div>
+                <ul>
+                    <li><strong>Jobs-as-Code:</strong> Integración con CI/CD mediante JSON y API REST.</li>
+                    <li><strong>Entornos Híbridos:</strong> Conecta Mainframes, sistemas Legacy y Cloud.</li>
+                    <li><strong>Gestión de SLAs:</strong> Control del tiempo límite con analítica predictiva.</li>
+                    <li><strong>Auditoría Estricta:</strong> Cumplimiento normativo y seguridad (RBAC).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-gears"></i> Componentes Clave</div>
+                <ul>
+                    <li><strong>Control-M Server:</strong> Motor central de programación e historial.</li>
+                    <li><strong>Control-M Agent:</strong> Instalado en el servidor final para ejecutar comandos.</li>
+                    <li><strong>Enterprise Manager:</strong> Consola única de operaciones.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diapositiva 6 -->
+    <div class="slide">
+        <span class="slide-number">06 / 11</span>
+        <h2><i class="fa-solid fa-file-code"></i> Ejemplo de Job en Control-M (JSON)</h2>
+        <p>Definición de un trabajo corporativo utilizando la sintaxis de <i>Jobs-as-Code</i> de Control-M:</p>
+        
+        <pre><code>{
+  <span class="string">"Job_Procesamiento_HU"</span>: {
+    <span class="string">"Type"</span>: <span class="string">"Job:Command"</span>,
+    <span class="string">"Application"</span>: <span class="string">"Procesos_Corporativos"</span>,
+    <span class="string">"SubApplication"</span>: <span class="string">"Ficheros"</span>,
+    <span class="string">"Command"</span>: <span class="string">"python3 /prod/scripts/NombreEquipo_enfermedad.py"</span>,
+    <span class="string">"RunAs"</span>: <span class="string">"usr_prod"</span>,
+    <span class="string">"When"</span>: {
+      <span class="string">"Schedule"</span>: <span class="string">"Never"</span>,
+      <span class="string">"WeekDays"</span>: [<span class="string">"MON"</span>, <span class="string">"TUE"</span>, <span class="string">"WED"</span>, <span class="string">"THU"</span>, <span class="string">"FRI"</span>],
+      <span class="string">"FromTime"</span>: <span class="string">"08:00"</span>
+    },
+    <span class="string">"Events"</span>: {
+      <span class="string">"Add"</span>: [{ <span class="string">"Event"</span>: <span class="string">"PROCESO_OK"</span> }]
+    }
+  }
+}</code></pre>
+    </div>
+
+    <!-- Diapositiva 7 -->
+    <div class="slide">
+        <span class="slide-number">07 / 11</span>
+        <h2><i class="fa-solid fa-sitemap"></i> Arquitectura del Caso de Uso (Historias de Usuario)</h2>
+        <p>Todo el flujo operativo se centraliza en el archivo único <code>NombreEquipo_enfermedad.py</code> encargado del control de errores, la ejecución secuencial y el registro de logs.</p>
+        
+        <div class="diagram-container">
+            <div class="diagram-master">
+                <i class="fa-brands fa-python"></i> NombreEquipo_enfermedad.py
+            </div>
+            <div class="diagram-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+            <div class="diagram-children">
+                <div class="diagram-child"><i class="fa-solid fa-file"></i> HU1_HU3.py</div>
+                <div class="diagram-child"><i class="fa-solid fa-file"></i> HU-4.py</div>
+                <div class="diagram-child"><i class="fa-solid fa-file"></i> HU-5.py</div>
+                <div class="diagram-child"><i class="fa-solid fa-file"></i> HU-6.py</div>
+            </div>
+            <div class="diagram-log">
+                <i class="fa-solid fa-terminal"></i> Fichero LOG generado con librería <strong>logging</strong>: <strong>NombreEquipo_enfermedad.log</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diapositiva 8 -->
+    <div class="slide">
+        <span class="slide-number">08 / 11</span>
+        <h2><i class="fa-solid fa-file-lines"></i> Código del Orquestador con Librería Logging</h2>
+        
+        <pre><code><span class="keyword">import</span> logging, subprocess, sys, os
+
+<span class="comment"># Configuración de la librería logging</span>
+LOG_FILE = <span class="string">"NombreEquipo_enfermedad.log"</span>
+logging.basicConfig(filename=LOG_FILE, level=logging.INFO,
+                    format=<span class="string">'%(asctime)s - %(levelname)s - %(message)s'</span>)
+
+def <span class="function">ejecutar_proceso</span>(script_name):
+    logging.info(<span class="string">f"Iniciando ejecución de: {script_name}"</span>)
+    result = subprocess.run([sys.executable, script_name], capture_output=<span class="keyword">True</span>, text=<span class="keyword">True</span>)
+    <span class="keyword">if</span> result.returncode == <span class="number">0</span>:
+        logging.info(<span class="string">f"ÉXITO al ejecutar {script_name}"</span>)
+    <span class="keyword">else</span>:
+        logging.error(<span class="string">f"ERROR en {script_name}: {result.stderr}"</span>)
+        <span class="keyword">raise</span> Exception(<span class="string">f"Fallo crítico en {script_name}"</span>)
+
+<span class="keyword">if</span> __name__ == <span class="string">"__main__"</span>:
+    scripts = [<span class="string">"HU1_HU3.py"</span>, <span class="string">"HU-4.py"</span>, <span class="string">"HU-5.py"</span>, <span class="string">"HU-6.py"</span>]
+    <span class="keyword">for</span> script <span class="keyword">in</span> scripts:
+        <span class="keyword">try</span>:
+            ejecutar_proceso(script)
+        <span class="keyword">except</span> Exception <span class="keyword">as</span> e:
+            logging.critical(<span class="string">"Flujo interrumpido."</span>)
+            sys.exit(<span class="number">1</span>)</code></pre>
+    </div>
+
+    <!-- Diapositiva 9 -->
+    <div class="slide">
+        <span class="slide-number">09 / 11</span>
+        <h2><i class="fa-brands fa-linux"></i> Linux Crontab — Opciones y Ejemplo</h2>
+        <p><strong>Crontab</strong> es el demonio nativo de Linux para programar tareas en segundo plano a intervalos de tiempo fijados.</p>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-terminal"></i> Comandos Principales</div>
+                <ul>
+                    <li><code>crontab -e</code>: Edita la tabla de tareas del usuario actual.</li>
+                    <li><code>crontab -l</code>: Muestra la lista de tareas activas.</li>
+                    <li><code>crontab -r</code>: Elimina la tabla crontab activa.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-clock"></i> Sintaxis (5 Asteriscos)</div>
+                <p style="font-family: monospace; font-size: 0.85rem; color: var(--accent-green); margin-bottom: 0.5rem;">
+                    * * * * * comando<br>
+                    | | | | |<br>
+                    | | | | +-- Día semana (0-6)<br>
+                    | | | +---- Mes (1-12)<br>
+                    | | +------ Día mes (1-31)<br>
+                    | +-------- Hora (0-23)<br>
+                    +---------- Minuto (0-59)
+                </p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 1rem;">Ejemplo de configuración en Crontab:</h3>
+        <pre><code><span class="comment"># Ejecutar el orquestador de Lunes a Viernes a las 07:30 AM</span>
+<span class="number">30</span> <span class="number">07</span> * * <span class="number">1-5</span> /usr/bin/python3 /ruta/proyecto/NombreEquipo_enfermedad.py</code></pre>
+    </div>
+
+    <!-- Diapositiva 10 -->
+    <div class="slide">
+        <span class="slide-number">10 / 11</span>
+        <h2><i class="fa-brands fa-windows"></i> Programador de Tareas de Windows</h2>
+        <p>Herramienta gráfica nativa en Microsoft Windows para la automatización de ejecutables y scripts.</p>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-location-arrow"></i> Dónde acceder en el sistema</div>
+                <ul>
+                    <li><strong>Método 1:</strong> Pulsar <code>Win + R</code>, escribir <code>taskschd.msc</code> y pulsar Enter.</li>
+                    <li><strong>Método 2:</strong> Buscar "Programador de tareas" en el Menú Inicio.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-list-check"></i> Pasos de Creación</div>
+                <ol style="color: var(--text-muted); padding-left: 1.2rem; line-height: 1.6;">
+                    <li>Clic en <strong>"Crear tarea básica..."</strong> en el panel derecho.</li>
+                    <li>Asignar un Nombre y configurar el <strong>Desencadenador</strong>.</li>
+                    <li>Seleccionar la acción: <strong>"Iniciar un programa"</strong>.</li>
+                </ol>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 1rem;">Configuración exacta de la Acción:</h3>
+        <div class="card">
+            <p style="margin-bottom: 0.4rem;"><strong>Programa o script:</strong> <code>C:\Python310\python.exe</code></p>
+            <p style="margin-bottom: 0.4rem;"><strong>Agregar argumentos:</strong> <code>C:\Proyectos\NombreEquipo_enfermedad.py</code></p>
+            <p style="margin-bottom: 0;"><strong>Iniciar en:</strong> <code>C:\Proyectos\</code></p>
+        </div>
+    </div>
+
+    <!-- Diapositiva 11 -->
+    <div class="slide">
+        <span class="slide-number">11 / 11</span>
+        <div style="text-align: center; padding: 2.5rem 1rem;">
+            <i class="fa-solid fa-circle-check" style="font-size: 3.5rem; color: var(--accent-green); margin-bottom: 1rem;"></i>
+            <h2>Resumen y Buenas Prácticas</h2>
+            <div class="grid-3" style="text-align: left; margin-top: 1.5rem;">
+                <div class="card">
+                    <div class="card-header"><i class="fa-solid fa-layer-group"></i> Planificación</div>
+                    <p style="font-size: 0.9rem;">Usa <strong>Crontab</strong> (Linux) o el <strong>Programador de Tareas</strong> (Windows) según tu infraestructura.</p>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="fa-solid fa-code-compare"></i> Estructura</div>
+                    <p style="font-size: 0.9rem;">Centralizar todas las llamadas en un único script maestro facilita enormemente el mantenimiento.</p>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="fa-solid fa-box-archive"></i> Trazabilidad</div>
+                    <p style="font-size: 0.9rem;">El uso de la librería <code>logging</code> garantiza un control estricto de los éxitos y errores del flujo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+</body></html>

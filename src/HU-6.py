@@ -1,56 +1,58 @@
-# HU-6: carga en MySQL y vista con los KPIs
-# Version en script del cuaderno h6.ipynb, para poder llamarlo desde el archivo maestro (H7).
-# Entrada: data/HU5_medicamentos_diabetes_clusters.csv
-# Salida:  tabla medicamentos_diabetes y vista kpis_medicamentos en la base de datos biodatapharma
-#
-# IMPORTANTE: la contrasena ya no se pide con input(), porque una tarea programada no tiene a nadie
-# que la escriba. Se lee de la variable de entorno MYSQL_PASSWORD. En Windows se crea una vez con:
-#     setx MYSQL_PASSWORD "vuestra_clave"
-# (y hay que abrir una terminal nueva para que se vea).
+# HU6 cargar los datos en MySQL y crear la vista con los KPIs
+# es lo mismo que el cuaderno h6.ipynb pero en un script para poder llamarlo desde el archivo maestro
+# lee el csv de la HU5 y lo mete en la base de datos biodatapharma
+
+# la contraseña ya no se pide con input porque cuando se ejecuta solo no hay nadie para escribirla
+# la leemos de una variable de entorno que se llama MYSQL_PASSWORD
+# en windows se crea una sola vez con este comando en la terminal
+# setx MYSQL_PASSWORD vuestra_clave
+# y despues hay que abrir una terminal nueva
 
 import os
+from datetime import date
 from pathlib import Path
 
 import mysql.connector
 import pandas as pd
 
-# Rutas a partir de la carpeta del proyecto, asi el script funciona se lance desde donde se lance
+# sacamos la ruta a partir de la carpeta del proyecto
+# asi da igual desde donde se lance el script
 RAIZ = Path(__file__).resolve().parent.parent
 ENTRADA = RAIZ / "data" / "HU5_medicamentos_diabetes_clusters.csv"
 
 
-# 1. CARGAR EL CSV DE HU-5
+# 1 cargamos el csv de la HU5
 df = pd.read_csv(ENTRADA, encoding="utf-8-sig")
 print("Datos de HU-5:", df.shape)
 
+# añadimos al final la fecha de hoy para saber de que dia es cada carga
+# el profesor quiere ver en Power BI cuantos registros se cargan cada dia
+hoy = date.today()
+df["fecha_carga"] = hoy
 
-# 2. CONECTAR CON MYSQL
-# os.environ.get lee la variable de entorno; si no existe devuelve el segundo valor
-usuario = os.environ.get("MYSQL_USER", "root")
-clave = os.environ.get("MYSQL_PASSWORD")
-if clave is None:
-    # Paramos con un error claro en vez de quedarnos esperando
-    raise RuntimeError("Falta la variable de entorno MYSQL_PASSWORD con la contraseña de MySQL")
 
-# Nos conectamos sin elegir base de datos, porque puede que todavia no exista en este ordenador
+# 2 conectamos con MySQL
+# la contraseña la sacamos de la variable de entorno
+usuario = "root"
+clave = os.environ["MYSQL_PASSWORD"]
+
 conexion = mysql.connector.connect(
     host="localhost",
     user=usuario,
     password=clave,
+    database="biodatapharma",
 )
 cursor = conexion.cursor()
 print("Conectado:", conexion.is_connected())
 
-# Creamos la base de datos si no existe y la elegimos (USE) para el resto de queries
-cursor.execute("CREATE DATABASE IF NOT EXISTS biodatapharma")
-cursor.execute("USE biodatapharma")
 
-
-# 3. CREAR LA TABLA (la borramos antes para que cada ejecucion empiece de cero)
-cursor.execute("DROP TABLE IF EXISTS medicamentos_diabetes")
+# 3 creamos la tabla si todavia no existe
+# ya no la borramos porque cada carga se añade a las anteriores
+# la clave es el codigo nacional junto con la fecha
+# asi el mismo medicamento puede estar una vez por cada dia que se carga
 create_sql = """
 CREATE TABLE IF NOT EXISTS medicamentos_diabetes (
-    nregistro INT PRIMARY KEY,
+    nregistro INT,
     nombre VARCHAR(150),
     pactivos VARCHAR(64),
     labtitular VARCHAR(64),
@@ -79,37 +81,50 @@ CREATE TABLE IF NOT EXISTS medicamentos_diabetes (
     dosis_numero_2 DOUBLE,
     dosis_numero DOUBLE,
     cluster INT,
-    perfil VARCHAR(64)
+    perfil VARCHAR(64),
+    fecha_carga DATE,
+    PRIMARY KEY (cn, fecha_carga)
 )
 """
 cursor.execute(create_sql)
-print("Tabla creada")
+print("Tabla preparada")
+
+# si ya se ha cargado hoy borramos solo las filas de hoy
+# asi si se ejecuta dos veces el mismo dia la segunda sustituye a la primera y no da error
+cursor.execute("DELETE FROM medicamentos_diabetes WHERE fecha_carga = %s", (hoy,))
+print("Filas de hoy borradas antes de cargar:", cursor.rowcount)
 
 
-# 4. INSERTAR LAS FILAS
-# Un %s por columna: son los huecos que el conector rellena con los valores de cada fila
+# 4 metemos las filas
+# ponemos un hueco %s por cada columna y el conector los rellena con los valores
 huecos = ", ".join(["%s"] * len(df.columns))
 insert_sql = f"INSERT INTO medicamentos_diabetes VALUES ({huecos})"
 
-# astype(object) + tolist() convierte los numeros de numpy en numeros normales de Python
+# pasamos la tabla a una lista de filas con numeros normales de python
 filas = df.astype(object).values.tolist()
 cursor.executemany(insert_sql, filas)
-conexion.commit()   # sin commit los datos no se quedan guardados
+
+# sin el commit los datos no se guardan de verdad
+conexion.commit()
 print("Filas insertadas:", cursor.rowcount)
 
 
-# 5. VISTA CON LOS 5 KPIs
-# NOTA SOBRE KPIs 4 y 5: el enunciado usa el PR (precio de referencia), pero lo eliminamos en HU4 porque
-# era igual al PVP y las formulas darian 0. Por eso los sustituimos por la diferencia con el minimo del
-# grupo y la desviacion respecto a la media del grupo.
-# KPI 1: total_componentes = principios activos + excipientes
-# KPI 2: densidad_ficha_tecnica = palabras de la seccion 4.4 entre numero de tablas (NULL si no hay tablas)
-# KPI 3: ranking_precio_grupo = posicion por precio dentro de su forma farmaceutica (1 = el mas caro)
-# KPI 4: diferencia_precio_minimo_grupo = precio menos el precio del mas barato de su grupo
-# KPI 5: desviacion_precio_grupo = % que se aleja el precio de la media de su grupo
+# 5 vista con los 5 KPIs
+# el enunciado usa el precio de referencia en los KPIs 4 y 5
+# pero lo quitamos en la HU4 porque era igual que el precio de venta y las formulas darian 0
+# por eso los cambiamos por la diferencia con el mas barato del grupo
+# y por cuanto se aleja cada precio de la media de su grupo
+# KPI 1 suma de principios activos y excipientes
+# KPI 2 palabras de la seccion 4.4 entre el numero de tablas
+# KPI 3 puesto por precio dentro de su forma farmaceutica, el 1 es el mas caro
+# KPI 4 precio menos el precio del mas barato de su grupo
+# KPI 5 porcentaje que se aleja el precio de la media de su grupo
+# como ahora hay varias cargas los grupos se hacen por fecha y forma farmaceutica
+# asi no se mezclan medicamentos de dias distintos y en Power BI se puede filtrar por fecha
 vista_sql = """
 CREATE OR REPLACE VIEW kpis_medicamentos AS
 SELECT
+    fecha_carga,
     nregistro,
     nombre,
     forma_farmaceutica_simplificada,
@@ -121,13 +136,13 @@ SELECT
     numero_tablas,
     palabras_seccion_4_4 / numero_tablas AS densidad_ficha_tecnica,
     ROW_NUMBER() OVER (
-        PARTITION BY forma_farmaceutica_simplificada
+        PARTITION BY fecha_carga, forma_farmaceutica_simplificada
         ORDER BY precio_pvp_iva DESC
     ) AS ranking_precio_grupo,
-    ROUND(precio_pvp_iva - MIN(precio_pvp_iva) OVER (PARTITION BY forma_farmaceutica_simplificada), 2) AS diferencia_precio_minimo_grupo,
+    ROUND(precio_pvp_iva - MIN(precio_pvp_iva) OVER (PARTITION BY fecha_carga, forma_farmaceutica_simplificada), 2) AS diferencia_precio_minimo_grupo,
     ROUND(
-        (precio_pvp_iva - AVG(precio_pvp_iva) OVER (PARTITION BY forma_farmaceutica_simplificada))
-        / AVG(precio_pvp_iva) OVER (PARTITION BY forma_farmaceutica_simplificada) * 100,
+        (precio_pvp_iva - AVG(precio_pvp_iva) OVER (PARTITION BY fecha_carga, forma_farmaceutica_simplificada))
+        / AVG(precio_pvp_iva) OVER (PARTITION BY fecha_carga, forma_farmaceutica_simplificada) * 100,
         2
     ) AS desviacion_precio_grupo
 FROM medicamentos_diabetes
@@ -136,9 +151,11 @@ cursor.execute(vista_sql)
 print("Vista creada")
 
 
-# 6. COMPROBACION: la vista tiene que tener tantas filas como el CSV
-cursor.execute("SELECT COUNT(*) FROM kpis_medicamentos")
-print("Filas en la vista kpis_medicamentos:", cursor.fetchone()[0])
+# 6 comprobamos cuantas filas hay de cada carga
+# es la misma consulta que usaremos para el grafico de Power BI
+cursor.execute("SELECT fecha_carga, COUNT(*) FROM medicamentos_diabetes GROUP BY fecha_carga ORDER BY fecha_carga")
+for fila in cursor.fetchall():
+    print("Carga del", fila[0], "con", fila[1], "registros")
 
 cursor.close()
 conexion.close()

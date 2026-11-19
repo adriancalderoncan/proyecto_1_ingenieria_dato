@@ -1,0 +1,179 @@
+2026-11-19 12:15:34,110 - INFO - Empieza el flujo del proyecto
+2026-11-19 12:15:34,110 - INFO - Iniciando ejecución de: HU1_HU3.py
+2026-11-19 12:16:00,898 - ERROR - ERROR en HU1_HU3.py: 
+2026-11-19 12:21:31,842 - INFO - Empieza el flujo del proyecto
+2026-11-19 12:21:31,842 - INFO - Iniciando ejecución de: HU1_HU3.py
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py HU-1 API de CIMA
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py Total de registros 1581 paginas 8
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 2
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 3
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 4
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 5
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 6
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 7
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 8
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py Numeros de registro obtenidos 1581
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py Medicamentos descargados 1581
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py Dataset de HU-1 guardado (1581, 23)
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py HU-2 web scraping de las fichas tecnicas
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py El medicamento 360 no tiene seccion 4.4
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py El medicamento 361 no tiene seccion 4.4
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py El medicamento 362 no tiene seccion 4.4
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py Dataset de HU-2 guardado (1581, 26)
+2026-11-19 12:29:32,659 - INFO - HU1_HU3.py HU-3 Nomenclator
+2026-11-19 12:29:32,659 - ERROR - ERROR en HU1_HU3.py: Traceback (most recent call last):
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\models.py", line 937, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\response.py", line 1284, in stream
+    yield from self.read_chunked(amt, decode_content=decode_content)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\response.py", line 1459, in read_chunked
+    self._update_chunk_length()
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\response.py", line 1383, in _update_chunk_length
+    raise ProtocolError("Response ended prematurely") from None
+urllib3.exceptions.ProtocolError: Response ended prematurely
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\src\HU1_HU3.py", line 211, in <module>
+    response = sesion.get(url, timeout=60)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\sessions.py", line 827, in send
+    r.content
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\models.py", line 1042, in content
+    self._content = b"".join(self.iter_content(CONTENT_CHUNK_SIZE)) or b""
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\models.py", line 939, in generate
+    raise ChunkedEncodingError(e)
+requests.exceptions.ChunkedEncodingError: Response ended prematurely
+
+2026-11-19 12:29:32,659 - CRITICAL - Flujo interrumpido.
+2026-11-19 12:33:04,625 - INFO - Empieza el flujo del proyecto
+2026-11-19 12:33:04,625 - INFO - Iniciando ejecución de: HU1_HU3.py
+2026-11-19 12:36:09,558 - INFO - Empieza el flujo del proyecto
+2026-11-19 12:36:09,558 - INFO - Iniciando ejecución de: HU1_HU3.py
+2026-11-19 12:42:15,726 - INFO - HU1_HU3.py HU-1 API de CIMA
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Total de registros 1581 paginas 8
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 2
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 3
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 4
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 5
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 6
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 7
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 8
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Numeros de registro obtenidos 1581
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Medicamentos descargados 1581
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Dataset de HU-1 guardado (1581, 23)
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py HU-2 web scraping de las fichas tecnicas
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py El medicamento 360 no tiene seccion 4.4
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py El medicamento 361 no tiene seccion 4.4
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py El medicamento 362 no tiene seccion 4.4
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Dataset de HU-2 guardado (1581, 26)
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py HU-3 Nomenclator
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Nomenclator descargado (20655, 20)
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Medicamentos con precio 853 de 1581
+2026-11-19 12:42:15,729 - INFO - HU1_HU3.py Dataset de HU-3 guardado (1581, 32)
+2026-11-19 12:42:15,729 - INFO - ÉXITO al ejecutar HU1_HU3.py
+2026-11-19 12:42:15,729 - INFO - Iniciando ejecución de: HU-4.py
+2026-11-19 12:42:18,681 - INFO - HU-4.py Datos de HU-3: (1581, 32)
+2026-11-19 12:42:18,681 - INFO - HU-4.py Tras quitar los que no tienen precio: (853, 32)
+2026-11-19 12:42:18,681 - INFO - HU-4.py cn igual al codigo del Nomenclator: True
+2026-11-19 12:42:18,681 - INFO - HU-4.py Filas sin seccion 4.4: 3
+2026-11-19 12:42:18,681 - INFO - HU-4.py Insulinas sin equivalencia en el diccionario: 0
+2026-11-19 12:42:18,681 - INFO - HU-4.py Filas que no acaban en mg: 0
+2026-11-19 12:42:18,681 - INFO - HU-4.py Filas que todavia tienen una barra: 0
+2026-11-19 12:42:18,681 - INFO - HU-4.py Dataset limpio: (853, 28)
+2026-11-19 12:42:18,681 - INFO - HU-4.py Nulos totales: 0
+2026-11-19 12:42:18,681 - INFO - HU-4.py precio_pvp_iva limite superior 64.74 outliers 36
+2026-11-19 12:42:18,681 - INFO - HU-4.py palabras_seccion_4_4 limite superior 3307.0 outliers 3
+2026-11-19 12:42:18,681 - INFO - HU-4.py numero_tablas limite superior 8.5 outliers 125
+2026-11-19 12:42:18,681 - INFO - HU-4.py indicador_riesgo_severo limite superior 27.0 outliers 6
+2026-11-19 12:42:18,681 - INFO - HU-4.py num_excipientes limite superior 3.5 outliers 41
+2026-11-19 12:42:18,681 - INFO - HU-4.py dosis_numero limite superior 172.5 outliers 52
+2026-11-19 12:42:18,681 - INFO - HU-4.py CSV de HU-4 guardado en C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\data\HU4_medicamentos_diabetes_limpio.csv
+2026-11-19 12:42:18,681 - INFO - ÉXITO al ejecutar HU-4.py
+2026-11-19 12:42:18,681 - INFO - Iniciando ejecución de: HU-5.py
+2026-11-19 12:42:34,744 - INFO - HU-5.py Datos de HU-4: (853, 28)
+2026-11-19 12:42:34,744 - INFO - HU-5.py Nulos: 0
+2026-11-19 12:42:34,744 - INFO - HU-5.py Tabla del modelo: (853, 13) nulos 0
+2026-11-19 12:42:34,744 - INFO - HU-5.py K = 2 inercia 9142 silhouette 0.203
+2026-11-19 12:42:34,744 - INFO - HU-5.py K = 3 inercia 7855 silhouette 0.229
+2026-11-19 12:42:34,744 - INFO - HU-5.py K = 4 inercia 6750 silhouette 0.26
+2026-11-19 12:42:34,744 - INFO - HU-5.py K = 5 inercia 5899 silhouette 0.268
+2026-11-19 12:42:34,744 - INFO - HU-5.py K = 6 inercia 5063 silhouette 0.296
+2026-11-19 12:42:34,744 - INFO - HU-5.py K = 7 inercia 4529 silhouette 0.289
+2026-11-19 12:42:34,744 - INFO - HU-5.py K = 8 inercia 4182 silhouette 0.298
+2026-11-19 12:42:34,744 - INFO - HU-5.py K = 9 inercia 3915 silhouette 0.299
+2026-11-19 12:42:34,744 - INFO - HU-5.py K = 10 inercia 3660 silhouette 0.308
+2026-11-19 12:42:34,744 - INFO - HU-5.py Silhouette final: 0.296
+2026-11-19 12:42:34,744 - INFO - HU-5.py Grupo 0 medicamentos 103 mediana del precio 38.25
+2026-11-19 12:42:34,744 - INFO - HU-5.py pactivos
+2026-11-19 12:42:34,744 - INFO - HU-5.py RIVAROXABAN                      38
+2026-11-19 12:42:34,744 - INFO - HU-5.py APIXABAN                         34
+2026-11-19 12:42:34,744 - INFO - HU-5.py DABIGATRAN ETEXILATO MESILATO    22
+2026-11-19 12:42:34,744 - INFO - HU-5.py EDOXABAN TOSILATO                 3
+2026-11-19 12:42:34,744 - INFO - HU-5.py EMPAGLIFLOZINA                    2
+2026-11-19 12:42:34,744 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-19 12:42:34,744 - INFO - HU-5.py Grupo 1 medicamentos 226 mediana del precio 2.725
+2026-11-19 12:42:34,744 - INFO - HU-5.py pactivos
+2026-11-19 12:42:34,744 - INFO - HU-5.py SIMVASTATINA         82
+2026-11-19 12:42:34,744 - INFO - HU-5.py LOSARTAN POTASICO    57
+2026-11-19 12:42:34,744 - INFO - HU-5.py RAMIPRIL             34
+2026-11-19 12:42:34,744 - INFO - HU-5.py HIDROCLOROTIAZIDA    14
+2026-11-19 12:42:34,744 - INFO - HU-5.py CAPTOPRIL            10
+2026-11-19 12:42:34,744 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-19 12:42:34,744 - INFO - HU-5.py Grupo 2 medicamentos 108 mediana del precio 36.19
+2026-11-19 12:42:34,744 - INFO - HU-5.py pactivos
+2026-11-19 12:42:34,744 - INFO - HU-5.py VILDAGLIPTINA, METFORMINA HIDROCLORURO                             32
+2026-11-19 12:42:34,744 - INFO - HU-5.py SITAGLIPTINA HIDROCLORURO MONOHIDRATO , METFORMINA HIDROCLORURO    11
+2026-11-19 12:42:34,744 - INFO - HU-5.py SITAGLIPTINA HIDROCLORURO , METFORMINA HIDROCLORURO                 8
+2026-11-19 12:42:34,744 - INFO - HU-5.py RAMIPRIL, BISOPROLOL FUMARATO                                       6
+2026-11-19 12:42:34,744 - INFO - HU-5.py SEMAGLUTIDA                                                         6
+2026-11-19 12:42:34,744 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-19 12:42:34,744 - INFO - HU-5.py Grupo 3 medicamentos 52 mediana del precio 49.715
+2026-11-19 12:42:34,744 - INFO - HU-5.py pactivos
+2026-11-19 12:42:34,744 - INFO - HU-5.py INSULINA ASPARTA                                 7
+2026-11-19 12:42:34,744 - INFO - HU-5.py INSULINA GLARGINA                                7
+2026-11-19 12:42:34,744 - INFO - HU-5.py SEMAGLUTIDA                                      4
+2026-11-19 12:42:34,744 - INFO - HU-5.py INSULINA LISPRO                                  4
+2026-11-19 12:42:34,744 - INFO - HU-5.py INSULINA ASPARTA, INSULINA ASPARTA PROTAMINA+    3
+2026-11-19 12:42:34,744 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-19 12:42:34,744 - INFO - HU-5.py Grupo 4 medicamentos 29 mediana del precio 1.86
+2026-11-19 12:42:34,744 - INFO - HU-5.py pactivos
+2026-11-19 12:42:34,744 - INFO - HU-5.py METFORMINA HIDROCLORURO    28
+2026-11-19 12:42:34,744 - INFO - HU-5.py METFORMINA                  1
+2026-11-19 12:42:34,744 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-19 12:42:34,744 - INFO - HU-5.py Grupo 5 medicamentos 335 mediana del precio 13.27
+2026-11-19 12:42:34,744 - INFO - HU-5.py pactivos
+2026-11-19 12:42:34,744 - INFO - HU-5.py IRBESARTAN                                60
+2026-11-19 12:42:34,744 - INFO - HU-5.py TELMISARTAN                               58
+2026-11-19 12:42:34,744 - INFO - HU-5.py REPAGLINIDA                               34
+2026-11-19 12:42:34,744 - INFO - HU-5.py SITAGLIPTINA HIDROCLORURO MONOHIDRATO     30
+2026-11-19 12:42:34,744 - INFO - HU-5.py GLIMEPIRIDA                               26
+2026-11-19 12:42:34,744 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-19 12:42:34,744 - INFO - HU-5.py Nombres asignados: {3: 'Inyectables no genéricos', 2: 'Combinaciones de dos principios activos', 4: 'Metformina barata de dosis alta', 0: 'Anticoagulantes con ficha compleja', 1: 'Baratos de larga duración', 5: 'Comprimidos genéricos de uso general'}
+2026-11-19 12:42:34,756 - INFO - HU-5.py perfil
+2026-11-19 12:42:34,756 - INFO - HU-5.py Comprimidos genéricos de uso general       335
+2026-11-19 12:42:34,756 - INFO - HU-5.py Baratos de larga duración                  226
+2026-11-19 12:42:34,756 - INFO - HU-5.py Combinaciones de dos principios activos    108
+2026-11-19 12:42:34,756 - INFO - HU-5.py Anticoagulantes con ficha compleja         103
+2026-11-19 12:42:34,756 - INFO - HU-5.py Inyectables no genéricos                    52
+2026-11-19 12:42:34,756 - INFO - HU-5.py Metformina barata de dosis alta             29
+2026-11-19 12:42:34,756 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-19 12:42:34,756 - INFO - HU-5.py Informacion que conserva el dibujo: 38.5 %
+2026-11-19 12:42:34,756 - INFO - HU-5.py CSV de HU-5 guardado en C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\data\HU5_medicamentos_diabetes_clusters.csv (853, 30)
+2026-11-19 12:42:34,756 - INFO - ÉXITO al ejecutar HU-5.py
+2026-11-19 12:42:34,756 - INFO - Iniciando ejecución de: HU-6.py
+2026-11-19 12:42:36,460 - INFO - HU-6.py Datos de HU-5: (853, 30)
+2026-11-19 12:42:36,460 - INFO - HU-6.py Conectado: True
+2026-11-19 12:42:36,462 - INFO - HU-6.py Tabla preparada
+2026-11-19 12:42:36,462 - INFO - HU-6.py Filas de hoy borradas antes de cargar: 0
+2026-11-19 12:42:36,462 - INFO - HU-6.py Filas insertadas: 853
+2026-11-19 12:42:36,462 - INFO - HU-6.py Vista creada
+2026-11-19 12:42:36,462 - INFO - HU-6.py Carga del 2026-11-18 con 853 registros
+2026-11-19 12:42:36,462 - INFO - HU-6.py Carga del 2026-11-19 con 853 registros
+2026-11-19 12:42:36,462 - INFO - HU-6.py Conexion cerrada
+2026-11-19 12:42:36,462 - INFO - ÉXITO al ejecutar HU-6.py
+2026-11-19 12:42:36,462 - INFO - Flujo terminado sin errores

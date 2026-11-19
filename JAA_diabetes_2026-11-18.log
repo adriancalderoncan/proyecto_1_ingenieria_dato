@@ -1,0 +1,387 @@
+2026-11-18 20:18:27,327 - INFO - Empieza el flujo del proyecto
+2026-11-18 20:18:27,327 - INFO - Iniciando ejecución de: HU1_HU3.py
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py HU-1 API de CIMA
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Total de registros 1581 paginas 8
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 2
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 3
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 4
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 5
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 6
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 7
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 8
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Numeros de registro obtenidos 1581
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Medicamentos descargados 1581 errores 0
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Dataset de HU-1 guardado (1581, 23)
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py HU-2 web scraping de las fichas tecnicas
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Fichas procesadas 200 de 1581
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py El medicamento 360 no tiene seccion 4.4
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py El medicamento 361 no tiene seccion 4.4
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py El medicamento 362 no tiene seccion 4.4
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Fichas procesadas 400 de 1581
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Fichas procesadas 600 de 1581
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Fichas procesadas 800 de 1581
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Fichas procesadas 1000 de 1581
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Fichas procesadas 1200 de 1581
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Fichas procesadas 1400 de 1581
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Dataset de HU-2 guardado (1581, 26)
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py HU-3 Nomenclator
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Nomenclator descargado (20655, 20)
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Medicamentos con precio 853 de 1581
+2026-11-18 20:26:29,159 - INFO - HU1_HU3.py Dataset de HU-3 guardado (1581, 32)
+2026-11-18 20:26:29,159 - INFO - ÉXITO al ejecutar HU1_HU3.py
+2026-11-18 20:26:29,159 - INFO - Iniciando ejecución de: HU-4.py
+2026-11-18 20:26:33,380 - INFO - HU-4.py Datos de HU-3: (1581, 32)
+2026-11-18 20:26:33,380 - INFO - HU-4.py Tras quitar los que no tienen precio: (853, 32)
+2026-11-18 20:26:33,380 - INFO - HU-4.py cn igual al codigo del Nomenclator: True
+2026-11-18 20:26:33,380 - INFO - HU-4.py Filas sin seccion 4.4: 3
+2026-11-18 20:26:33,380 - INFO - HU-4.py Insulinas sin equivalencia en el diccionario: 0
+2026-11-18 20:26:33,380 - INFO - HU-4.py Filas que no acaban en mg: 0
+2026-11-18 20:26:33,380 - INFO - HU-4.py Filas que todavia tienen una barra: 0
+2026-11-18 20:26:33,384 - INFO - HU-4.py Dataset limpio: (853, 28)
+2026-11-18 20:26:33,384 - INFO - HU-4.py Nulos totales: 0
+2026-11-18 20:26:33,384 - INFO - HU-4.py precio_pvp_iva limite superior 64.74 outliers 36
+2026-11-18 20:26:33,384 - INFO - HU-4.py palabras_seccion_4_4 limite superior 3307.0 outliers 3
+2026-11-18 20:26:33,384 - INFO - HU-4.py numero_tablas limite superior 8.5 outliers 125
+2026-11-18 20:26:33,384 - INFO - HU-4.py indicador_riesgo_severo limite superior 27.0 outliers 6
+2026-11-18 20:26:33,384 - INFO - HU-4.py num_excipientes limite superior 3.5 outliers 41
+2026-11-18 20:26:33,384 - INFO - HU-4.py dosis_numero limite superior 172.5 outliers 52
+2026-11-18 20:26:33,384 - INFO - HU-4.py CSV de HU-4 guardado en C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\data\HU4_medicamentos_diabetes_limpio.csv
+2026-11-18 20:26:33,384 - INFO - ÉXITO al ejecutar HU-4.py
+2026-11-18 20:26:33,384 - INFO - Iniciando ejecución de: HU-5.py
+2026-11-18 20:26:43,335 - INFO - HU-5.py Datos de HU-4: (853, 28)
+2026-11-18 20:26:43,335 - INFO - HU-5.py Nulos: 0
+2026-11-18 20:26:43,335 - INFO - HU-5.py Tabla del modelo: (853, 13) nulos 0
+2026-11-18 20:26:43,335 - INFO - HU-5.py K = 2 inercia 9142 silhouette 0.203
+2026-11-18 20:26:43,335 - INFO - HU-5.py K = 3 inercia 7855 silhouette 0.229
+2026-11-18 20:26:43,335 - INFO - HU-5.py K = 4 inercia 6750 silhouette 0.26
+2026-11-18 20:26:43,335 - INFO - HU-5.py K = 5 inercia 5899 silhouette 0.268
+2026-11-18 20:26:43,335 - INFO - HU-5.py K = 6 inercia 5063 silhouette 0.296
+2026-11-18 20:26:43,335 - INFO - HU-5.py K = 7 inercia 4529 silhouette 0.289
+2026-11-18 20:26:43,335 - INFO - HU-5.py K = 8 inercia 4182 silhouette 0.298
+2026-11-18 20:26:43,335 - INFO - HU-5.py K = 9 inercia 3915 silhouette 0.299
+2026-11-18 20:26:43,335 - INFO - HU-5.py K = 10 inercia 3660 silhouette 0.308
+2026-11-18 20:26:43,335 - INFO - HU-5.py Silhouette final: 0.296
+2026-11-18 20:26:43,335 - INFO - HU-5.py Grupo 0 medicamentos 103 mediana del precio 38.25
+2026-11-18 20:26:43,335 - INFO - HU-5.py pactivos
+2026-11-18 20:26:43,335 - INFO - HU-5.py RIVAROXABAN                      38
+2026-11-18 20:26:43,335 - INFO - HU-5.py APIXABAN                         34
+2026-11-18 20:26:43,335 - INFO - HU-5.py DABIGATRAN ETEXILATO MESILATO    22
+2026-11-18 20:26:43,335 - INFO - HU-5.py EDOXABAN TOSILATO                 3
+2026-11-18 20:26:43,335 - INFO - HU-5.py EMPAGLIFLOZINA                    2
+2026-11-18 20:26:43,335 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 20:26:43,335 - INFO - HU-5.py Grupo 1 medicamentos 226 mediana del precio 2.725
+2026-11-18 20:26:43,335 - INFO - HU-5.py pactivos
+2026-11-18 20:26:43,335 - INFO - HU-5.py SIMVASTATINA         82
+2026-11-18 20:26:43,335 - INFO - HU-5.py LOSARTAN POTASICO    57
+2026-11-18 20:26:43,335 - INFO - HU-5.py RAMIPRIL             34
+2026-11-18 20:26:43,335 - INFO - HU-5.py HIDROCLOROTIAZIDA    14
+2026-11-18 20:26:43,335 - INFO - HU-5.py CAPTOPRIL            10
+2026-11-18 20:26:43,335 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 20:26:43,335 - INFO - HU-5.py Grupo 2 medicamentos 108 mediana del precio 36.19
+2026-11-18 20:26:43,335 - INFO - HU-5.py pactivos
+2026-11-18 20:26:43,335 - INFO - HU-5.py VILDAGLIPTINA, METFORMINA HIDROCLORURO                             32
+2026-11-18 20:26:43,335 - INFO - HU-5.py SITAGLIPTINA HIDROCLORURO MONOHIDRATO , METFORMINA HIDROCLORURO    11
+2026-11-18 20:26:43,335 - INFO - HU-5.py SITAGLIPTINA HIDROCLORURO , METFORMINA HIDROCLORURO                 8
+2026-11-18 20:26:43,335 - INFO - HU-5.py RAMIPRIL, BISOPROLOL FUMARATO                                       6
+2026-11-18 20:26:43,335 - INFO - HU-5.py SEMAGLUTIDA                                                         6
+2026-11-18 20:26:43,335 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 20:26:43,337 - INFO - HU-5.py Grupo 3 medicamentos 52 mediana del precio 49.715
+2026-11-18 20:26:43,337 - INFO - HU-5.py pactivos
+2026-11-18 20:26:43,337 - INFO - HU-5.py INSULINA ASPARTA                                 7
+2026-11-18 20:26:43,337 - INFO - HU-5.py INSULINA GLARGINA                                7
+2026-11-18 20:26:43,337 - INFO - HU-5.py SEMAGLUTIDA                                      4
+2026-11-18 20:26:43,337 - INFO - HU-5.py INSULINA LISPRO                                  4
+2026-11-18 20:26:43,337 - INFO - HU-5.py INSULINA ASPARTA, INSULINA ASPARTA PROTAMINA+    3
+2026-11-18 20:26:43,337 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 20:26:43,337 - INFO - HU-5.py Grupo 4 medicamentos 29 mediana del precio 1.86
+2026-11-18 20:26:43,337 - INFO - HU-5.py pactivos
+2026-11-18 20:26:43,337 - INFO - HU-5.py METFORMINA HIDROCLORURO    28
+2026-11-18 20:26:43,337 - INFO - HU-5.py METFORMINA                  1
+2026-11-18 20:26:43,337 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 20:26:43,337 - INFO - HU-5.py Grupo 5 medicamentos 335 mediana del precio 13.27
+2026-11-18 20:26:43,337 - INFO - HU-5.py pactivos
+2026-11-18 20:26:43,337 - INFO - HU-5.py IRBESARTAN                                60
+2026-11-18 20:26:43,337 - INFO - HU-5.py TELMISARTAN                               58
+2026-11-18 20:26:43,337 - INFO - HU-5.py REPAGLINIDA                               34
+2026-11-18 20:26:43,337 - INFO - HU-5.py SITAGLIPTINA HIDROCLORURO MONOHIDRATO     30
+2026-11-18 20:26:43,337 - INFO - HU-5.py GLIMEPIRIDA                               26
+2026-11-18 20:26:43,337 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 20:26:43,337 - INFO - HU-5.py Nombres asignados: {3: 'Inyectables no genéricos', 2: 'Combinaciones de dos principios activos', 4: 'Metformina barata de dosis alta', 0: 'Anticoagulantes con ficha compleja', 1: 'Baratos de larga duración', 5: 'Comprimidos genéricos de uso general'}
+2026-11-18 20:26:43,337 - INFO - HU-5.py perfil
+2026-11-18 20:26:43,337 - INFO - HU-5.py Comprimidos genéricos de uso general       335
+2026-11-18 20:26:43,337 - INFO - HU-5.py Baratos de larga duración                  226
+2026-11-18 20:26:43,339 - INFO - HU-5.py Combinaciones de dos principios activos    108
+2026-11-18 20:26:43,339 - INFO - HU-5.py Anticoagulantes con ficha compleja         103
+2026-11-18 20:26:43,339 - INFO - HU-5.py Inyectables no genéricos                    52
+2026-11-18 20:26:43,339 - INFO - HU-5.py Metformina barata de dosis alta             29
+2026-11-18 20:26:43,339 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 20:26:43,339 - INFO - HU-5.py Informacion que conserva el dibujo: 38.5 %
+2026-11-18 20:26:43,339 - INFO - HU-5.py CSV de HU-5 guardado en C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\data\HU5_medicamentos_diabetes_clusters.csv (853, 30)
+2026-11-18 20:26:43,339 - INFO - ÉXITO al ejecutar HU-5.py
+2026-11-18 20:26:43,339 - INFO - Iniciando ejecución de: HU-6.py
+2026-11-18 20:26:45,046 - INFO - HU-6.py Datos de HU-5: (853, 30)
+2026-11-18 20:26:45,046 - INFO - HU-6.py Conectado: True
+2026-11-18 20:26:45,046 - INFO - HU-6.py Tabla preparada
+2026-11-18 20:26:45,046 - INFO - HU-6.py Filas de hoy borradas antes de cargar: 854
+2026-11-18 20:26:45,046 - INFO - HU-6.py Filas insertadas: 853
+2026-11-18 20:26:45,046 - INFO - HU-6.py Vista creada
+2026-11-18 20:26:45,046 - INFO - HU-6.py Carga del 2026-11-18 con 853 registros
+2026-11-18 20:26:45,046 - INFO - HU-6.py Conexion cerrada
+2026-11-18 20:26:45,046 - INFO - ÉXITO al ejecutar HU-6.py
+2026-11-18 20:26:45,046 - INFO - Flujo terminado sin errores
+2026-11-18 20:29:39,231 - INFO - Empieza el flujo del proyecto
+2026-11-18 20:29:39,231 - INFO - Iniciando ejecución de: HU1_HU3.py
+2026-11-18 20:54:46,870 - INFO - Empieza el flujo del proyecto
+2026-11-18 20:54:46,870 - INFO - Iniciando ejecución de: HU1_HU3.py
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py HU-1 API de CIMA
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py Total de registros 1581 paginas 8
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 2
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 3
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 4
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 5
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 6
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 7
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 8
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py Numeros de registro obtenidos 1581
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py Medicamentos descargados 1581
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py Dataset de HU-1 guardado (1581, 23)
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py HU-2 web scraping de las fichas tecnicas
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py El medicamento 360 no tiene seccion 4.4
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py El medicamento 361 no tiene seccion 4.4
+2026-11-18 23:02:50,663 - INFO - HU1_HU3.py El medicamento 362 no tiene seccion 4.4
+2026-11-18 23:02:50,663 - ERROR - ERROR en HU1_HU3.py: Traceback (most recent call last):
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "C:\Users\Byadr\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\socket.py", line 967, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='cima.aemps.es', port=443): Failed to resolve 'cima.aemps.es' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='cima.aemps.es', port=443): Max retries exceeded with url: /cima/dochtml/ft/111696005/FT_111696005.html (Caused by NameResolutionError("HTTPSConnection(host='cima.aemps.es', port=443): Failed to resolve 'cima.aemps.es' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\src\HU1_HU3.py", line 165, in <module>
+    response = sesion.get(url, timeout=60)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='cima.aemps.es', port=443): Max retries exceeded with url: /cima/dochtml/ft/111696005/FT_111696005.html (Caused by NameResolutionError("HTTPSConnection(host='cima.aemps.es', port=443): Failed to resolve 'cima.aemps.es' ([Errno 11001] getaddrinfo failed)"))
+
+2026-11-18 23:02:50,663 - CRITICAL - Flujo interrumpido.
+2026-11-18 23:39:34,626 - INFO - Empieza el flujo del proyecto
+2026-11-18 23:39:34,628 - INFO - Iniciando ejecución de: HU1_HU3.py
+2026-11-18 23:39:38,947 - INFO - HU1_HU3.py HU-1 API de CIMA
+2026-11-18 23:39:38,947 - ERROR - ERROR en HU1_HU3.py: Traceback (most recent call last):
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Users\Byadr\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\http\client.py", line 1423, in getresponse
+    response.begin()
+  File "C:\Users\Byadr\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\http\client.py", line 330, in begin
+    version, status, reason = self._read_status()
+  File "C:\Users\Byadr\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\http\client.py", line 299, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\util\retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Users\Byadr\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\http\client.py", line 1423, in getresponse
+    response.begin()
+  File "C:\Users\Byadr\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\http\client.py", line 330, in begin
+    version, status, reason = self._read_status()
+  File "C:\Users\Byadr\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\http\client.py", line 299, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\src\HU1_HU3.py", line 48, in <module>
+    response = sesion.post(url_1 + "1", headers=headers, data=payload, timeout=60)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\.venv\lib\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+2026-11-18 23:39:38,947 - CRITICAL - Flujo interrumpido.
+2026-11-18 23:40:21,987 - INFO - Empieza el flujo del proyecto
+2026-11-18 23:40:21,987 - INFO - Iniciando ejecución de: HU1_HU3.py
+2026-11-18 23:53:58,735 - INFO - HU1_HU3.py HU-1 API de CIMA
+2026-11-18 23:53:58,735 - INFO - HU1_HU3.py Total de registros 1581 paginas 8
+2026-11-18 23:53:58,735 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 2
+2026-11-18 23:53:58,735 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 3
+2026-11-18 23:53:58,735 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 4
+2026-11-18 23:53:58,735 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 5
+2026-11-18 23:53:58,735 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 6
+2026-11-18 23:53:58,735 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 7
+2026-11-18 23:53:58,735 - INFO - HU1_HU3.py Obteniendo medicamentos de la pagina 8
+2026-11-18 23:53:58,735 - INFO - HU1_HU3.py Numeros de registro obtenidos 1581
+2026-11-18 23:53:58,735 - INFO - HU1_HU3.py Medicamentos descargados 1581
+2026-11-18 23:53:58,743 - INFO - HU1_HU3.py Dataset de HU-1 guardado (1581, 23)
+2026-11-18 23:53:58,743 - INFO - HU1_HU3.py HU-2 web scraping de las fichas tecnicas
+2026-11-18 23:53:58,743 - INFO - HU1_HU3.py El medicamento 360 no tiene seccion 4.4
+2026-11-18 23:53:58,743 - INFO - HU1_HU3.py El medicamento 361 no tiene seccion 4.4
+2026-11-18 23:53:58,743 - INFO - HU1_HU3.py El medicamento 362 no tiene seccion 4.4
+2026-11-18 23:53:58,743 - INFO - HU1_HU3.py Dataset de HU-2 guardado (1581, 26)
+2026-11-18 23:53:58,743 - INFO - HU1_HU3.py HU-3 Nomenclator
+2026-11-18 23:53:58,743 - INFO - HU1_HU3.py Nomenclator descargado (20655, 20)
+2026-11-18 23:53:58,743 - INFO - HU1_HU3.py Medicamentos con precio 853 de 1581
+2026-11-18 23:53:58,743 - INFO - HU1_HU3.py Dataset de HU-3 guardado (1581, 32)
+2026-11-18 23:53:58,743 - INFO - ÉXITO al ejecutar HU1_HU3.py
+2026-11-18 23:53:58,743 - INFO - Iniciando ejecución de: HU-4.py
+2026-11-18 23:54:05,320 - INFO - HU-4.py Datos de HU-3: (1581, 32)
+2026-11-18 23:54:05,321 - INFO - HU-4.py Tras quitar los que no tienen precio: (853, 32)
+2026-11-18 23:54:05,321 - INFO - HU-4.py cn igual al codigo del Nomenclator: True
+2026-11-18 23:54:05,321 - INFO - HU-4.py Filas sin seccion 4.4: 3
+2026-11-18 23:54:05,321 - INFO - HU-4.py Insulinas sin equivalencia en el diccionario: 0
+2026-11-18 23:54:05,321 - INFO - HU-4.py Filas que no acaban en mg: 0
+2026-11-18 23:54:05,321 - INFO - HU-4.py Filas que todavia tienen una barra: 0
+2026-11-18 23:54:05,321 - INFO - HU-4.py Dataset limpio: (853, 28)
+2026-11-18 23:54:05,321 - INFO - HU-4.py Nulos totales: 0
+2026-11-18 23:54:05,321 - INFO - HU-4.py precio_pvp_iva limite superior 64.74 outliers 36
+2026-11-18 23:54:05,321 - INFO - HU-4.py palabras_seccion_4_4 limite superior 3307.0 outliers 3
+2026-11-18 23:54:05,321 - INFO - HU-4.py numero_tablas limite superior 8.5 outliers 125
+2026-11-18 23:54:05,321 - INFO - HU-4.py indicador_riesgo_severo limite superior 27.0 outliers 6
+2026-11-18 23:54:05,321 - INFO - HU-4.py num_excipientes limite superior 3.5 outliers 41
+2026-11-18 23:54:05,321 - INFO - HU-4.py dosis_numero limite superior 172.5 outliers 52
+2026-11-18 23:54:05,321 - INFO - HU-4.py CSV de HU-4 guardado en C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\data\HU4_medicamentos_diabetes_limpio.csv
+2026-11-18 23:54:05,321 - INFO - ÉXITO al ejecutar HU-4.py
+2026-11-18 23:54:05,321 - INFO - Iniciando ejecución de: HU-5.py
+2026-11-18 23:54:23,229 - INFO - HU-5.py Datos de HU-4: (853, 28)
+2026-11-18 23:54:23,229 - INFO - HU-5.py Nulos: 0
+2026-11-18 23:54:23,229 - INFO - HU-5.py Tabla del modelo: (853, 13) nulos 0
+2026-11-18 23:54:23,229 - INFO - HU-5.py K = 2 inercia 9142 silhouette 0.203
+2026-11-18 23:54:23,229 - INFO - HU-5.py K = 3 inercia 7855 silhouette 0.229
+2026-11-18 23:54:23,229 - INFO - HU-5.py K = 4 inercia 6750 silhouette 0.26
+2026-11-18 23:54:23,229 - INFO - HU-5.py K = 5 inercia 5899 silhouette 0.268
+2026-11-18 23:54:23,229 - INFO - HU-5.py K = 6 inercia 5063 silhouette 0.296
+2026-11-18 23:54:23,229 - INFO - HU-5.py K = 7 inercia 4529 silhouette 0.289
+2026-11-18 23:54:23,229 - INFO - HU-5.py K = 8 inercia 4182 silhouette 0.298
+2026-11-18 23:54:23,229 - INFO - HU-5.py K = 9 inercia 3915 silhouette 0.299
+2026-11-18 23:54:23,229 - INFO - HU-5.py K = 10 inercia 3660 silhouette 0.308
+2026-11-18 23:54:23,229 - INFO - HU-5.py Silhouette final: 0.296
+2026-11-18 23:54:23,229 - INFO - HU-5.py Grupo 0 medicamentos 103 mediana del precio 38.25
+2026-11-18 23:54:23,229 - INFO - HU-5.py pactivos
+2026-11-18 23:54:23,229 - INFO - HU-5.py RIVAROXABAN                      38
+2026-11-18 23:54:23,229 - INFO - HU-5.py APIXABAN                         34
+2026-11-18 23:54:23,229 - INFO - HU-5.py DABIGATRAN ETEXILATO MESILATO    22
+2026-11-18 23:54:23,229 - INFO - HU-5.py EDOXABAN TOSILATO                 3
+2026-11-18 23:54:23,229 - INFO - HU-5.py EMPAGLIFLOZINA                    2
+2026-11-18 23:54:23,229 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 23:54:23,229 - INFO - HU-5.py Grupo 1 medicamentos 226 mediana del precio 2.725
+2026-11-18 23:54:23,229 - INFO - HU-5.py pactivos
+2026-11-18 23:54:23,229 - INFO - HU-5.py SIMVASTATINA         82
+2026-11-18 23:54:23,229 - INFO - HU-5.py LOSARTAN POTASICO    57
+2026-11-18 23:54:23,229 - INFO - HU-5.py RAMIPRIL             34
+2026-11-18 23:54:23,229 - INFO - HU-5.py HIDROCLOROTIAZIDA    14
+2026-11-18 23:54:23,229 - INFO - HU-5.py CAPTOPRIL            10
+2026-11-18 23:54:23,229 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 23:54:23,229 - INFO - HU-5.py Grupo 2 medicamentos 108 mediana del precio 36.19
+2026-11-18 23:54:23,229 - INFO - HU-5.py pactivos
+2026-11-18 23:54:23,229 - INFO - HU-5.py VILDAGLIPTINA, METFORMINA HIDROCLORURO                             32
+2026-11-18 23:54:23,229 - INFO - HU-5.py SITAGLIPTINA HIDROCLORURO MONOHIDRATO , METFORMINA HIDROCLORURO    11
+2026-11-18 23:54:23,229 - INFO - HU-5.py SITAGLIPTINA HIDROCLORURO , METFORMINA HIDROCLORURO                 8
+2026-11-18 23:54:23,229 - INFO - HU-5.py RAMIPRIL, BISOPROLOL FUMARATO                                       6
+2026-11-18 23:54:23,229 - INFO - HU-5.py SEMAGLUTIDA                                                         6
+2026-11-18 23:54:23,229 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 23:54:23,229 - INFO - HU-5.py Grupo 3 medicamentos 52 mediana del precio 49.715
+2026-11-18 23:54:23,232 - INFO - HU-5.py pactivos
+2026-11-18 23:54:23,232 - INFO - HU-5.py INSULINA ASPARTA                                 7
+2026-11-18 23:54:23,232 - INFO - HU-5.py INSULINA GLARGINA                                7
+2026-11-18 23:54:23,232 - INFO - HU-5.py SEMAGLUTIDA                                      4
+2026-11-18 23:54:23,232 - INFO - HU-5.py INSULINA LISPRO                                  4
+2026-11-18 23:54:23,232 - INFO - HU-5.py INSULINA ASPARTA, INSULINA ASPARTA PROTAMINA+    3
+2026-11-18 23:54:23,232 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 23:54:23,232 - INFO - HU-5.py Grupo 4 medicamentos 29 mediana del precio 1.86
+2026-11-18 23:54:23,232 - INFO - HU-5.py pactivos
+2026-11-18 23:54:23,233 - INFO - HU-5.py METFORMINA HIDROCLORURO    28
+2026-11-18 23:54:23,233 - INFO - HU-5.py METFORMINA                  1
+2026-11-18 23:54:23,233 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 23:54:23,233 - INFO - HU-5.py Grupo 5 medicamentos 335 mediana del precio 13.27
+2026-11-18 23:54:23,233 - INFO - HU-5.py pactivos
+2026-11-18 23:54:23,233 - INFO - HU-5.py IRBESARTAN                                60
+2026-11-18 23:54:23,233 - INFO - HU-5.py TELMISARTAN                               58
+2026-11-18 23:54:23,233 - INFO - HU-5.py REPAGLINIDA                               34
+2026-11-18 23:54:23,233 - INFO - HU-5.py SITAGLIPTINA HIDROCLORURO MONOHIDRATO     30
+2026-11-18 23:54:23,233 - INFO - HU-5.py GLIMEPIRIDA                               26
+2026-11-18 23:54:23,233 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 23:54:23,233 - INFO - HU-5.py Nombres asignados: {3: 'Inyectables no genéricos', 2: 'Combinaciones de dos principios activos', 4: 'Metformina barata de dosis alta', 0: 'Anticoagulantes con ficha compleja', 1: 'Baratos de larga duración', 5: 'Comprimidos genéricos de uso general'}
+2026-11-18 23:54:23,233 - INFO - HU-5.py perfil
+2026-11-18 23:54:23,233 - INFO - HU-5.py Comprimidos genéricos de uso general       335
+2026-11-18 23:54:23,233 - INFO - HU-5.py Baratos de larga duración                  226
+2026-11-18 23:54:23,233 - INFO - HU-5.py Combinaciones de dos principios activos    108
+2026-11-18 23:54:23,233 - INFO - HU-5.py Anticoagulantes con ficha compleja         103
+2026-11-18 23:54:23,233 - INFO - HU-5.py Inyectables no genéricos                    52
+2026-11-18 23:54:23,235 - INFO - HU-5.py Metformina barata de dosis alta             29
+2026-11-18 23:54:23,235 - INFO - HU-5.py Name: count, dtype: int64
+2026-11-18 23:54:23,235 - INFO - HU-5.py Informacion que conserva el dibujo: 38.5 %
+2026-11-18 23:54:23,235 - INFO - HU-5.py CSV de HU-5 guardado en C:\Users\Byadr\Documents\Master\ingenieria_dato\proyecto_1\proyecto_1_ingenieria_dato\data\HU5_medicamentos_diabetes_clusters.csv (853, 30)
+2026-11-18 23:54:23,235 - INFO - ÉXITO al ejecutar HU-5.py
+2026-11-18 23:54:23,235 - INFO - Iniciando ejecución de: HU-6.py
+2026-11-18 23:54:25,183 - INFO - HU-6.py Datos de HU-5: (853, 30)
+2026-11-18 23:54:25,183 - INFO - HU-6.py Conectado: True
+2026-11-18 23:54:25,183 - INFO - HU-6.py Tabla preparada
+2026-11-18 23:54:25,183 - INFO - HU-6.py Filas de hoy borradas antes de cargar: 853
+2026-11-18 23:54:25,183 - INFO - HU-6.py Filas insertadas: 853
+2026-11-18 23:54:25,183 - INFO - HU-6.py Vista creada
+2026-11-18 23:54:25,183 - INFO - HU-6.py Carga del 2026-11-18 con 853 registros
+2026-11-18 23:54:25,183 - INFO - HU-6.py Conexion cerrada
+2026-11-18 23:54:25,183 - INFO - ÉXITO al ejecutar HU-6.py
+2026-11-18 23:54:25,183 - INFO - Flujo terminado sin errores

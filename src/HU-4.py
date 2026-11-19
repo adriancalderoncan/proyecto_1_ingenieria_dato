@@ -1,38 +1,38 @@
-# HU-4: limpieza de datos y EDA
-# Version en script del cuaderno h4.ipynb, para poder llamarlo desde el archivo maestro (H7).
-# Entrada: data/HU3_medicamentos_diabetes.xlsx
-# Salida:  data/HU4_medicamentos_diabetes_limpio.csv y graficas en reportes/figuras/
+# HU4 limpieza de datos y graficas
+# es lo mismo que el cuaderno h4.ipynb pero en un script para poder llamarlo desde el archivo maestro
+# lee el excel de la HU3 y guarda el csv limpio y las graficas
 
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")   # dibuja las graficas sin abrir ventanas (el script se ejecuta solo, sin nadie delante)
+# asi las graficas se guardan sin abrir ninguna ventana
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-# Rutas a partir de la carpeta del proyecto, asi el script funciona se lance desde donde se lance
-# __file__ es este archivo (src/HU-4.py), .parent es src y otro .parent es la carpeta del proyecto
+# sacamos las rutas a partir de la carpeta del proyecto
+# asi da igual desde donde se lance el script
 RAIZ = Path(__file__).resolve().parent.parent
 ENTRADA = RAIZ / "data" / "HU3_medicamentos_diabetes.xlsx"
 SALIDA = RAIZ / "data" / "HU4_medicamentos_diabetes_limpio.csv"
 FIGURAS = RAIZ / "reportes" / "figuras"
 
 
-# 1. CARGA
+# 1 cargamos los datos
 df = pd.read_excel(ENTRADA)
 print("Datos de HU-3:", df.shape)
 
 
-# 2. FILAS Y COLUMNAS QUE QUITAMOS
-# Quitamos los medicamentos que no cruzan con el Nomenclator (Codigo Nacional nulo) porque no tienen precio
+# 2 filas y columnas que quitamos
+# quitamos los medicamentos que no cruzan con el Nomenclator porque no tienen precio
 df_clean = df.copy()
 df_clean = df_clean.dropna(subset=["Código Nacional"])
 print("Tras quitar los que no tienen precio:", df_clean.shape)
 
-# El precio de referencia nunca existe sin el de venta, y cuando existe es igual a el, asi que lo quitamos
+# el precio de referencia cuando existe es igual al de venta asi que lo quitamos
 df_clean = df_clean.drop(columns=["Precio de referencia"])
 
-# Renombrar columnas
+# cambiamos los nombres de las columnas del Nomenclator
 df_clean = df_clean.rename(columns={
     "Código Nacional": "codigo_nacional_nomenclator",
     "Estado": "estado",
@@ -41,79 +41,86 @@ df_clean = df_clean.rename(columns={
     "Especial control médico": "especial_control_medico",
 })
 
-# codigo_nacional_nomenclator es igual que cn, asi que dejamos solo cn
+# el codigo nacional del Nomenclator es igual que cn asi que nos quedamos solo con cn
 print("cn igual al codigo del Nomenclator:", (df_clean["cn"] == df_clean["codigo_nacional_nomenclator"]).all())
 df_clean = df_clean.drop(columns=["codigo_nacional_nomenclator"])
 
-# Estas columnas tienen siempre el mismo valor tras limpiar el dataset, asi que no aportan nada
+# estas columnas tienen siempre el mismo valor despues de limpiar asi que no aportan nada
 df_clean = df_clean.drop(columns=[
     "requiere_receta", "medicamento_huerfano", "triangulo_negro", "especial_control_medico",
 ])
 
 
-# 3. NULOS
-# estado_rev tiene un 88 % de nulos: guardamos solo si el medicamento tiene revision (1) o no (0)
+# 3 nulos
+# estado_rev esta casi todo vacio asi que solo guardamos si tiene revision con un 1 o no con un 0
 df_clean["tiene_revision"] = 0
 df_clean.loc[df_clean["estado_rev"].notna(), "tiene_revision"] = 1
 
-# Con url_foto_materiales pasa lo mismo: solo nos interesa saber si existe o no
+# con la foto de materiales hacemos lo mismo, solo nos interesa saber si la tiene
 df_clean["tiene_foto_materiales"] = 0
 df_clean.loc[df_clean["url_foto_materiales"].notna(), "tiene_foto_materiales"] = 1
 
 df_clean = df_clean.drop(columns=["estado_rev", "url_foto_materiales"])
 
-# La url de la ficha tecnica la tienen todos y solo actua como identificador
+# la url de la ficha tecnica la tienen todos y no aporta nada
 df_clean = df_clean.drop(columns=["url_html_ficha_tecnica"])
 
 
-# 4. TIPOS DE DATOS
-# Identificadores a texto. cn viene como decimal, asi que primero a int para quitar el .0
+# 4 tipos de datos
+# los codigos los pasamos a texto
+# cn viene con decimales asi que primero lo pasamos a entero para quitar el punto cero
 df_clean["nregistro"] = df_clean["nregistro"].astype(str)
 df_clean["cn"] = df_clean["cn"].astype(int).astype(str)
 
-# estado_aut son milisegundos desde el 1 de enero de 1970: lo pasamos a fecha
+# estado_aut viene en milisegundos desde 1970 y lo pasamos a fecha
 df_clean["estado_aut"] = pd.to_datetime(df_clean["estado_aut"], unit="ms")
 
-# palabras_seccion_4_4 tiene 3 filas con el texto "no tiene sección 4.4": las pasamos a 0 palabras
+# hay 3 medicamentos sin seccion 4.4 que tienen un texto en vez de un numero
+# los pasamos a nulo y luego les ponemos 0 palabras
 df_clean["palabras_seccion_4_4"] = pd.to_numeric(df_clean["palabras_seccion_4_4"], errors="coerce")
 print("Filas sin seccion 4.4:", df_clean["palabras_seccion_4_4"].isna().sum())
 df_clean["palabras_seccion_4_4"] = df_clean["palabras_seccion_4_4"].fillna(0)
 df_clean["palabras_seccion_4_4"] = df_clean["palabras_seccion_4_4"].astype(int)
 
 
-# 5. LIMPIEZA DE LA COLUMNA DOSIS
-# Queremos que todas las dosis queden igual: un numero, un espacio y la unidad (por ejemplo "50 mg").
-# Luego nos quedamos solo con el numero.
+# 5 limpieza de la columna dosis
+# queremos que todas las dosis queden como un numero, un espacio y mg
+# y al final nos quedamos solo con el numero
 
-# PASO 1: corregimos a mano las filas que tienen la dosis mal o sin saber (la dosis buena sale del nombre)
+# paso 1
+# arreglamos a mano las filas que tenian la dosis mal o desconocida
+# la dosis buena la sacamos del nombre del medicamento
 correcciones_por_fila = {
-    "150001": "15 mg",               # ACTOS 15 mg (ponia "Desconocido")
-    "150009": "15 mg",               # ACTOS 15 mg (ponia "Desconocido")
-    "150004": "30 mg",               # ACTOS 30 mg (ponia "Desconocido")
-    "150010": "30 mg",               # ACTOS 30 mg (ponia "Desconocido")
-    "98070001": "75 mg",             # ISCOVER 75 MG (ponia "Desconocido")
-    "134006": "100 UI/ml",           # LANTUS 100 UNIDADES/ML (ponia "Desconocida")
-    "1181265011": "2,5 mg/1000 mg",  # SEGLUROMET 2,5 MG/1.000 MG (ponia "2.5 - REVISAR mg")
-    "1181265025": "7,5 mg/1000 mg",  # SEGLUROMET 7,5 MG/1.000 MG (ponia "7.5 - REVISAR mg")
-    "86341": "50 mg/1000 mg",        # SITAGLIPTINA/METFORMINA STADA 50 MG/1.000 MG (ponia "50 - REVISAR mg")
-    "86283": "50 mg/1000 mg",        # VILDAGLIPTINA/METFORMINA STADA 50 MG/1000 MG (ponia "50 - REVISAR mg")
-    "86284": "50 mg/850 mg",         # VILDAGLIPTINA/METFORMINA STADA 50 MG/850 MG (ponia "50 - REVISAR mg")
-    "9529002": "6 mg/ml",            # VICTOZA 6 MG/ML (ponia "60 mg", en la ficha tecnica pone 6 mg por ml)
-    "1161146005": "10 mg/5 mg",      # GLYXAMBI 10 MG/5 MG (estaba al reves, ponia "5 mg/10 mg")
-    "6362003": "0,01 mg",            # BYETTA 10 MICROGRAMOS (ponia 0.25 mg, que es la concentracion por ml)
-    "6362001": "0,005 mg",           # BYETTA 5 MICROGRAMOS (ponia 0.25 mg, que es la concentracion por ml)
-    "10621014": "100 mg",            # RISTABEN 100 MG (ponia 128.9 mg, que es lo que pesa la sal fosfato)
-    "10621015": "100 mg",            # RISTABEN 100 MG (ponia 128.9 mg, que es lo que pesa la sal fosfato)
+    "150001": "15 mg",
+    "150009": "15 mg",
+    "150004": "30 mg",
+    "150010": "30 mg",
+    "98070001": "75 mg",
+    "134006": "100 UI/ml",
+    "1181265011": "2,5 mg/1000 mg",
+    "1181265025": "7,5 mg/1000 mg",
+    "86341": "50 mg/1000 mg",
+    "86283": "50 mg/1000 mg",
+    "86284": "50 mg/850 mg",
+    "9529002": "6 mg/ml",
+    "1161146005": "10 mg/5 mg",
+    "6362003": "0,01 mg",
+    "6362001": "0,005 mg",
+    "10621014": "100 mg",
+    "10621015": "100 mg",
 }
 for nregistro, dosis_correcta in correcciones_por_fila.items():
     df_clean.loc[df_clean["nregistro"] == nregistro, "dosis"] = dosis_correcta
 
-# PASO 2: minusculas y sin espacios de sobra
+# paso 2
+# todo en minusculas y quitamos los espacios que sobran
 df_clean["dosis"] = df_clean["dosis"].str.lower()
 df_clean["dosis"] = df_clean["dosis"].str.split().str.join(" ")
 
-# PASO 3: quitamos los nombres de los principios activos y otros textos que sobran.
-# Primero van los textos largos: si quitaramos antes "losartan", en "losartan potasico" se quedaria "potasico" suelto.
+# paso 3
+# quitamos los nombres de los principios activos y otros textos que sobran
+# ponemos primero los textos largos para que no se queden trozos sueltos
+# algunos nombres vienen mal escritos en los datos y por eso estan dos veces
 quitar = [
     "como hidrogenosulfato",
     "metformina hidrocloruro",
@@ -131,123 +138,140 @@ quitar = [
     "glimepirida",
     "captopril",
     "clopidogrel",
-    "clopidrogel",                         # viene mal escrito en los datos
+    "clopidrogel",
     "clortalidona",
-    "ramipril,",                           # en "Ramipril, 2,5 mg" tambien hay que quitar la coma
+    "ramipril,",
     "ramipril",
     "acarbosa",
     "sitagliptina",
     "linagliptina",
-    "linagiptina",                         # viene mal escrito en los datos
+    "linagiptina",
     "saxagliptina",
     "(empagliflozin/linagliptin) mg/mg",
     "/ comprimido",
     "/comprimido",
     "comprimidos",
-    " de ",                                # "30 mg de pioglitazona" -> "30 mg"
+    " de ",
 ]
 for texto in quitar:
     df_clean["dosis"] = df_clean["dosis"].str.replace(texto, " ", regex=False)
 df_clean["dosis"] = df_clean["dosis"].str.split().str.join(" ")
 
-# PASO 4: casos sueltos que no siguen ninguna regla
+# paso 4
+# casos sueltos con erratas, dosis al reves o sin unidad
 casos_concretos = {
-    "75 mh": "75 mg",                    # errata: mh -> mg
-    "30 gm + 2 mg": "30 mg/2 mg",        # errata: gm -> mg (TANDEMACT 30 mg/2 mg)
-    "1000/50 mg/mg": "50 mg/1000 mg",    # estaba al reves (RISTFOR, VELMETIA, ZOMARIST 50 MG/1000 MG)
-    "850/50 mg/mg": "50 mg/850 mg",      # estaba al reves (ZOMARIST 50 mg/850 mg)
-    "50/1000 mg": "50 mg/1000 mg",       # le faltaba la unidad al primer numero
-    "50/850 mg": "50 mg/850 mg",         # le faltaba la unidad al primer numero
-    "15": "15 mg",                       # no tenia unidad (RIXACAM 15 MG)
-    "20": "20 mg",                       # no tenia unidad (RIXACAM 20 MG)
-    "0,5 mg desmopresina acetato/ 0,5 ml": "0,1 mg/ml",  # en el nombre del medicamento pone 0,1 mg/ml
-    "10 microgramos": "0,01 mg",         # 1 mg son 1000 microgramos
+    "75 mh": "75 mg",
+    "30 gm + 2 mg": "30 mg/2 mg",
+    "1000/50 mg/mg": "50 mg/1000 mg",
+    "850/50 mg/mg": "50 mg/850 mg",
+    "50/1000 mg": "50 mg/1000 mg",
+    "50/850 mg": "50 mg/850 mg",
+    "15": "15 mg",
+    "20": "20 mg",
+    "0,5 mg desmopresina acetato/ 0,5 ml": "0,1 mg/ml",
+    "10 microgramos": "0,01 mg",
     "20 microgramos": "0,02 mg",
     "120 microgramos": "0,12 mg",
     "4 µg/ml": "0,004 mg/ml",
 }
 df_clean["dosis"] = df_clean["dosis"].replace(casos_concretos)
 
-# PASO 5: espacio entre el numero y mg ("15mg" -> "15 mg")
+# paso 5
+# ponemos un espacio entre el numero y mg
 for numero in "0123456789":
     df_clean["dosis"] = df_clean["dosis"].str.replace(numero + "mg", numero + " mg", regex=False)
 
-# PASO 6: usamos siempre "/" para separar las dosis de los medicamentos con dos principios activos
+# paso 6
+# en los medicamentos con dos principios activos usamos siempre la barra para separar las dosis
 separadores = {
-    " + ": "/",     # "30 mg + 4 mg"    -> "30 mg/4 mg"
-    " y ": "/",     # "50 mg y 1000 mg" -> "50 mg/1000 mg"
-    "-": "/",       # "15 mg-850 mg"    -> "15 mg/850 mg"
-    " / ": "/",     # "15 mg / 850 mg"  -> "15 mg/850 mg"
-    "/ ": "/",      # "50 mg/ 850 mg"   -> "50 mg/850 mg"
-    " /": "/",      # "5 mg /850 mg"    -> "5 mg/850 mg"
+    " + ": "/",
+    " y ": "/",
+    "-": "/",
+    " / ": "/",
+    "/ ": "/",
+    " /": "/",
 }
 for viejo, nuevo in separadores.items():
     df_clean["dosis"] = df_clean["dosis"].str.replace(viejo, nuevo, regex=False)
 
-# PASO 7: punto como separador decimal. Primero quitamos el punto de "1.000" porque es mil
+# paso 7
+# usamos el punto para los decimales que es lo que entiende python
+# antes quitamos el punto de 1.000 porque es mil y no uno
 df_clean["dosis"] = df_clean["dosis"].str.replace("1.000", "1000", regex=False)
 df_clean["dosis"] = df_clean["dosis"].str.replace(",", ".", regex=False)
 df_clean["dosis"] = df_clean["dosis"].str.replace("0.50 mg", "0.5 mg", regex=False)
 
-# PASO 8: en las insulinas "U/ml", "UI/ml" y "unidades/ml" significan lo mismo, dejamos solo "UI/ml"
+# paso 8
+# en las insulinas hay varias formas de escribir las unidades por ml y las dejamos todas iguales
 df_clean["dosis"] = df_clean["dosis"].str.replace("unidades/ml", "UI/ml", regex=False)
 df_clean["dosis"] = df_clean["dosis"].str.replace("ui/ml", "UI/ml", regex=False)
 df_clean["dosis"] = df_clean["dosis"].str.replace("u/ml", "UI/ml", regex=False)
 
-# PASO 9: columna que indica si la dosis es por ml (1) o no (0), antes de quitar el "/ml" en el paso 11
+# paso 9
+# columna con un 1 si la dosis es por ml y un 0 si no
+# la hacemos ahora porque en el paso 11 quitamos lo de por ml
 df_clean["dosis_por_ml"] = 0
 df_clean.loc[df_clean["dosis"].str.contains("/ml"), "dosis_por_ml"] = 1
 
-# PASO 10: pasamos las insulinas de UI/ml a mg/ml (mg que hay en 100 UI, sacado de la seccion 2 de cada ficha)
+# paso 10
+# pasamos las insulinas de unidades a mg
+# en este diccionario esta cuantos mg hay en 100 unidades de cada insulina
+# lo sacamos de la seccion 2 de cada ficha tecnica
 mg_por_100_ui = {
-    "INSULINA ASPARTA": 3.5,                                                   # Fiasp, NovoRapid
-    "INSULINA ASPARTA, INSULINA ASPARTA PROTAMINA+": 3.5,                      # NovoMix
-    "INSULINA DEGLUDEC": 3.66,                                                 # Tresiba
-    "INSULINA DETEMIR": 14.2,                                                  # Levemir
-    "INSULINA GLARGINA": 3.64,                                                 # Lantus, Abasaglar, Semglee, Toujeo
-    "INSULINA GLULISINA": 3.49,                                                # Apidra
-    "INSULINA LISPRO": 3.5,                                                    # Humalog
-    "INSULINA LISPRO, INSULINA LISPRO PROTAMINA": 3.5,                         # Humalog Mix
-    "INSULINA HUMANA": 3.5,                                                    # Humulina Regular, Humulina 30:70
-    "INSULINA HUMANA ISOFANA": 3.5,                                            # Insulatard
-    "INSULINA ISOFANA HUMANA PRB": 3.5,                                        # Humulina NPH
-    "INSULINA SOLUBLE NEUTRA": 3.5,                                            # Actrapid
-    "INSULINA SOLUBLE NEUTRA HUMANA PRB, INSULINA ISOFANA HUMANA PRB": 3.5,    # Mixtard
+    "INSULINA ASPARTA": 3.5,
+    "INSULINA ASPARTA, INSULINA ASPARTA PROTAMINA+": 3.5,
+    "INSULINA DEGLUDEC": 3.66,
+    "INSULINA DETEMIR": 14.2,
+    "INSULINA GLARGINA": 3.64,
+    "INSULINA GLULISINA": 3.49,
+    "INSULINA LISPRO": 3.5,
+    "INSULINA LISPRO, INSULINA LISPRO PROTAMINA": 3.5,
+    "INSULINA HUMANA": 3.5,
+    "INSULINA HUMANA ISOFANA": 3.5,
+    "INSULINA ISOFANA HUMANA PRB": 3.5,
+    "INSULINA SOLUBLE NEUTRA": 3.5,
+    "INSULINA SOLUBLE NEUTRA HUMANA PRB, INSULINA ISOFANA HUMANA PRB": 3.5,
 }
 es_insulina = df_clean["dosis"].str.contains("UI/ml")
 ui_por_ml = df_clean.loc[es_insulina, "dosis"].str.split(" ").str[0].astype(float)
 factor = df_clean.loc[es_insulina, "pactivos"].map(mg_por_100_ui)
-print("Insulinas sin equivalencia en el diccionario:", factor.isna().sum())   # tiene que salir 0
+# esto tiene que salir 0
+print("Insulinas sin equivalencia en el diccionario:", factor.isna().sum())
 
-# Regla de tres: si 100 UI son "factor" mg, entonces ui_por_ml UI son ui_por_ml * factor / 100
+# regla de tres para pasar las unidades a mg
 mg_por_ml = (ui_por_ml * factor / 100).round(2)
 df_clean.loc[es_insulina, "dosis"] = mg_por_ml.astype(str) + " mg/ml"
 df_clean["dosis"] = df_clean["dosis"].str.replace(".0 mg/ml", " mg/ml", regex=False)
 
-# PASO 11: quitamos el "/ml" para que todas acaben en "mg" (el dato ya esta en dosis_por_ml)
+# paso 11
+# quitamos lo de por ml para que todas acaben en mg
 df_clean["dosis"] = df_clean["dosis"].str.replace("mg/ml", "mg", regex=False)
 
-# PASO 12: guardamos el segundo numero de los medicamentos con dos dosis ("50 mg/1000 mg" -> 1000)
+# paso 12
+# en los que tienen dos dosis guardamos el segundo numero en otra columna
 segunda_parte = df_clean["dosis"].str.split("/").str[1]
 segundo_numero = segunda_parte.str.split(" ").str[0]
 df_clean["dosis_numero_2"] = pd.to_numeric(segundo_numero, errors="coerce").fillna(0)
 
-# PASO 13: dejamos solo la primera dosis ("100 mg/1000 mg" -> "100 mg")
+# paso 13
+# en la columna dosis dejamos solo la primera dosis
 df_clean["dosis"] = df_clean["dosis"].str.split("/").str[0]
 
-# COMPROBACION: estos dos numeros tienen que salir 0
+# comprobamos que todo ha ido bien
+# estos dos numeros tienen que salir 0
 print("Filas que no acaban en mg:", (~df_clean["dosis"].str.endswith(" mg")).sum())
 print("Filas que todavia tienen una barra:", df_clean["dosis"].str.contains("/").sum())
 
-# PASO 14: nos quedamos con el numero de la dosis ("50 mg" -> 50)
+# paso 14
+# nos quedamos con el numero de la dosis
 df_clean["dosis_numero"] = df_clean["dosis"].str.split(" ").str[0].astype(float)
 
 
-# 6. CATEGORIAS
-# tratamiento_larga_duracion de SI/NO a 1/0
+# 6 categorias
+# tratamiento de larga duracion pasa de SI y NO a 1 y 0
 df_clean["tratamiento_larga_duracion"] = df_clean["tratamiento_larga_duracion"].map({"SI": 1, "NO": 0})
 
-# Agrupamos forma_farmaceutica_simplificada en 4 grupos
+# juntamos las formas farmaceuticas en 4 grupos
 grupos_forma = {
     "COMPRIMIDO": "COMPRIMIDO",
     "COMPRIMIDO LIBERACION MODIFICADA": "COMPRIMIDO",
@@ -259,7 +283,7 @@ grupos_forma = {
 }
 df_clean["forma_farmaceutica_simplificada"] = df_clean["forma_farmaceutica_simplificada"].map(grupos_forma)
 
-# Agrupamos vias_administracion en 3 grupos (lo que no este en el diccionario pasa a NaN)
+# juntamos las vias de administracion en 3 grupos
 grupos_via = {
     "VÍA ORAL": "ORAL",
     "VÍA SUBLINGUAL": "ORAL",
@@ -272,11 +296,13 @@ grupos_via = {
 df_clean["vias_administracion"] = df_clean["vias_administracion"].map(grupos_via)
 
 df_clean = df_clean.reset_index(drop=True)
-print("Dataset limpio:", df_clean.shape)               # (827, 28)
-print("Nulos totales:", df_clean.isna().sum().sum())   # 0
+print("Dataset limpio:", df_clean.shape)
+print("Nulos totales:", df_clean.isna().sum().sum())
 
 
-# 7. OUTLIERS (metodo IQR). Solo los contamos: no eliminamos ninguno porque los valores altos son reales
+# 7 outliers
+# los contamos con el metodo del rango intercuartilico
+# no quitamos ninguno porque los valores altos que revisamos son reales
 columnas_numericas = [
     "precio_pvp_iva",
     "palabras_seccion_4_4",
@@ -292,13 +318,14 @@ for columna in columnas_numericas:
     limite_inferior = q1 - 1.5 * iqr
     limite_superior = q3 + 1.5 * iqr
     outliers = df_clean[(df_clean[columna] < limite_inferior) | (df_clean[columna] > limite_superior)]
-    print(columna, "-> limite superior:", limite_superior, "| outliers:", len(outliers))
+    print(columna, "limite superior", limite_superior, "outliers", len(outliers))
 
 
-# 8. GRAFICAS (se guardan en reportes/figuras)
+# 8 graficas
+# las guardamos en la carpeta reportes figuras
 FIGURAS.mkdir(parents=True, exist_ok=True)
 
-# Histograma del precio
+# histograma del precio
 mediana_precio = df_clean["precio_pvp_iva"].median()
 plt.figure(figsize=(8, 4))
 plt.hist(df_clean["precio_pvp_iva"], bins=30, color="steelblue", edgecolor="white")
@@ -308,9 +335,10 @@ plt.xlabel("Precio (€)")
 plt.ylabel("Número de medicamentos")
 plt.legend()
 plt.savefig(FIGURAS / "01_distribucion_precio.png", dpi=150, bbox_inches="tight")
-plt.close()   # cerramos la figura para que no se acumulen en memoria
+# cerramos la grafica para que no se queden abiertas en memoria
+plt.close()
 
-# El mismo histograma para las columnas de la ficha tecnica
+# el mismo histograma para las columnas de la ficha tecnica
 columnas_ficha = ["palabras_seccion_4_4", "numero_tablas", "indicador_riesgo_severo", "num_excipientes"]
 for columna in columnas_ficha:
     mediana = df_clean[columna].median()
@@ -325,6 +353,6 @@ for columna in columnas_ficha:
     plt.close()
 
 
-# 9. GUARDAR EL CSV LIMPIO
+# 9 guardamos el csv limpio
 df_clean.to_csv(SALIDA, index=False, encoding="utf-8-sig")
 print("CSV de HU-4 guardado en", SALIDA)
