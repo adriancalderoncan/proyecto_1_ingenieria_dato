@@ -6,7 +6,7 @@ Proyecto final de la asignatura Tecnología de Procesamiento de Big Data — Má
 
 Sistema que automatiza la recolección, ordenación y análisis de datos de medicamentos en base a enfermedades, utilizando como fuentes la API REST de CIMA, web scraping de fichas técnicas de CIMA y datos del Ministerio de Sanidad.
 
-**Enfermedad asignada al equipo:** Diabetes
+**Enfermedad asignada al equipo:** Diabetes.
 
 ## Equipo
 
